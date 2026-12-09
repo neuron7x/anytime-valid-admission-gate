@@ -1,0 +1,20 @@
+seq   26 const avag/ledger.py: - MAX_LINE = 65536
+seq   26 const avag/ledger.py: + MAX_LINE = 65537
+seq   38 relop avag/mutate.py: - if at >= 0:
+seq   38 relop avag/mutate.py: + if at > 0:
+seq   48 relop avag/ledger.py: - if int(seq) >= len(recs) or rid(recs[int(seq)]) != head:
+seq   48 relop avag/ledger.py: + if int(seq) > len(recs) or rid(recs[int(seq)]) != head:
+seq   58 relop avag/stats.py: - if e(n) < threshold:
+seq   58 relop avag/stats.py: + if e(n) <= threshold:
+seq   68 relop avag/stats.py: - lo, hi = (mid, hi) if e(mid) < threshold else (lo, mid)
+seq   68 relop avag/stats.py: + lo, hi = (mid, hi) if e(mid) <= threshold else (lo, mid)
+seq   81 const avag/stats.py: - PREC = 40
+seq   81 const avag/stats.py: + PREC = 41
+seq   91 const avag/stats.py: - lo, hi = 0, PPB
+seq   91 const avag/stats.py: + lo, hi = 1, PPB
+seq  117 relop avag/stats.py: - lo, hi = (mid, hi) if e(mid) < threshold else (lo, mid)
+seq  117 relop avag/stats.py: + lo, hi = (mid, hi) if e(mid) <= threshold else (lo, mid)
+seq  150 logic avag/ledger.py: - if last.get("kind") != "seal" or last.get("key") != key_id(pubkey, public=True):
+seq  150 logic avag/ledger.py: + if last.get("kind") != "seal" and last.get("key") != key_id(pubkey, public=True):
+seq  157 drop  avag/__init__.py: - __version__ = "1.0.0"
+seq  157 drop  avag/__init__.py: + pass

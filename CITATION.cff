@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Anytime-Valid Admission Gate"
+abstract: "An admission gate for training data in which no sample is released on an assertion: verifiers run in a mandatory sandbox, canaries are manufactured from accepted samples, release bounds are valid at every time, and every decision is a replayable function of a tamper-evident ledger."
+type: software
+authors:
+  - family-names: Vasylenko
+    given-names: Yaroslav
+version: 1.0.0
+date-released: 2026-12-05
+license: MIT

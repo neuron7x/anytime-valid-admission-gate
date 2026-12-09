@@ -3,16 +3,26 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "provenance-gates"
-version = "0.1.0"
-description = "Verifier-calibrated admission gate with a tamper-evident ledger"
+name = "anytime-valid-admission-gate"
+dynamic = ["version"]
+description = "Admission gate for training data: sandboxed verification, self-made canaries, anytime-valid bounds, a tamper-evident ledger"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Yaroslav Vasylenko" }]
+keywords = ["training data", "verification", "provenance", "confidence sequences", "mutation testing", "sandbox"]
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+]
 
 [project.scripts]
-pgate = "provenance_gates:main"
+avag = "avag.cli:main"
 
 [tool.setuptools]
-py-modules = ["provenance_gates"]
+packages = ["avag"]
+
+[tool.setuptools.dynamic]
+version = { attr = "avag.__version__" }
