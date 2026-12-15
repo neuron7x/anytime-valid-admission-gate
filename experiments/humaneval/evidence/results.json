@@ -1,0 +1,134 @@
+{
+ "rows": {
+  "chatgpt_temp_0.8": {
+   "N": 1297,
+   "A": 859,
+   "W": 511,
+   "AW": 80,
+   "r": 0.15655577299412915,
+   "r_lo": 0.13066365636259444,
+   "r_hi": 0.1854468720883857,
+   "prec": 0.9068684516880093,
+   "B": 330,
+   "eps_u": 0.21450259,
+   "released": false
+  },
+  "starcoder_temp_0.8": {
+   "N": 1294,
+   "A": 351,
+   "W": 999,
+   "AW": 56,
+   "r": 0.056056056056056056,
+   "r_lo": 0.044571703141034674,
+   "r_hi": 0.06953671514106269,
+   "prec": 0.8404558404558404,
+   "B": 329,
+   "eps_u": 0.21450259,
+   "released": false
+  },
+  "codegen-2b_temp_0.8": {
+   "N": 1246,
+   "A": 196,
+   "W": 1080,
+   "AW": 30,
+   "r": 0.027777777777777776,
+   "r_lo": 0.02006364825728601,
+   "r_hi": 0.03748931404174816,
+   "prec": 0.846938775510204,
+   "B": 318,
+   "eps_u": 0.21450259,
+   "released": false
+  }
+ },
+ "strata": {
+  "arith": {
+   "n": 185,
+   "k": 6,
+   "q": 0.032432432432432434,
+   "lo": 0.014216724286546117,
+   "hi": 0.06300548899774892,
+   "n_okparent": 156,
+   "k_okparent": 4
+  },
+  "const": {
+   "n": 480,
+   "k": 41,
+   "q": 0.08541666666666667,
+   "lo": 0.06534145317881532,
+   "hi": 0.10940244965056,
+   "n_okparent": 423,
+   "k_okparent": 33
+  },
+  "drop": {
+   "n": 536,
+   "k": 10,
+   "q": 0.018656716417910446,
+   "lo": 0.01015602305278943,
+   "hi": 0.03144042265414958,
+   "n_okparent": 471,
+   "k_okparent": 4
+  },
+  "logic": {
+   "n": 119,
+   "k": 2,
+   "q": 0.01680672268907563,
+   "lo": 0.002994369078500709,
+   "hi": 0.0519589454058887,
+   "n_okparent": 109,
+   "k_okparent": 0
+  },
+  "relop": {
+   "n": 180,
+   "k": 18,
+   "q": 0.1,
+   "lo": 0.06563547110056364,
+   "hi": 0.14467994044550134,
+   "n_okparent": 154,
+   "k_okparent": 12
+  }
+ },
+ "agreement": {
+  "chatgpt_temp_0.8": [
+   1297,
+   0
+  ],
+  "starcoder_temp_0.8": [
+   1297,
+   0
+  ],
+  "codegen-2b_temp_0.8": [
+   1298,
+   0
+  ]
+ },
+ "disagreements": [],
+ "gate_vs_independent_mismatch": 0,
+ "judged": 3837,
+ "truth": 3892,
+ "equivalent": 95,
+ "eps_u": 0.21450259,
+ "fisher_p": 0.037443391574175665,
+ "reference_sim": {
+  "chatgpt_temp_0.8": {
+   "audit_n": 400,
+   "median_prec_lower": 0.9245742092457421,
+   "share_clearing_090": 1.0,
+   "bound_held": 0.98,
+   "median_true_prec_released": 0.9476885644768857
+  },
+  "starcoder_temp_0.8": {
+   "audit_n": 351,
+   "median_prec_lower": 1.0,
+   "share_clearing_090": 1.0,
+   "bound_held": 1.0,
+   "median_true_prec_released": 1.0
+  },
+  "codegen-2b_temp_0.8": {
+   "audit_n": 196,
+   "median_prec_lower": 1.0,
+   "share_clearing_090": 1.0,
+   "bound_held": 1.0,
+   "median_true_prec_released": 1.0
+  }
+ }
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-15)
+
+- Pre-registered experiment on HumanEval with three LLM generators (`experiments/humaneval/`): protocol, code,
+  evidence (truth labels, full ledger) and report. No change to the gate.
+
 ## 1.0.0 (2026-12-05)
 
 Renamed from `provenance-gates` to Anytime-Valid Admission Gate (`avag`) and rebuilt against the ten-point defect

@@ -157,6 +157,12 @@ Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13,
   verifier. Over five rounds the share of mutants the tests let through fell from 22 of 150 to 10 of 200; every
   survivor that was a real hole became a test. The last ten and their disposition are in
   [`evidence/self/`](evidence/self/README.md).
+- **Tested on real LLM code, pre-registered.** On 3,837 programs from ChatGPT, StarCoder and CodeGen-2B, with the
+  original HumanEval tests as verifier and HumanEval+ as truth, the canary bound held for all three generators and
+  the gate released nothing: the bound was 4 to 11 times too loose. The tests' false-accept rate rose with model
+  strength, from 2.8% to 15.7%, and ChatGPT's wrong programs passed more often than any class of mutants. The
+  reference basis, replayed on the same batches, released at precision 0.90. Full report:
+  [`experiments/humaneval/REPORT.md`](experiments/humaneval/REPORT.md).
 - **Proposals that were tested and rejected**, with the measurements, are in
   [`docs/defect-protocol.md`](docs/defect-protocol.md): an empirical-Bernstein bound (looser than the exact bound in
   21 of 21 cases), a distribution test on surface statistics, Byzantine consensus for the ledger.
@@ -165,8 +171,10 @@ Not run from the build session: the GitHub Actions workflow, Python 3.10, and an
 
 ## Limits
 
-- **The canary basis rests on an assumption.** Wrong outputs must be no easier to pass than the hardest stratum of
-  mutants. It is tested by audits and cannot be proved from inside; where a reference exists, use the reference basis.
+- **The canary basis rests on an assumption, and it is fragile for strong generators.** Wrong outputs must be no
+  easier to pass than the hardest stratum of mutants. On HumanEval it held for ChatGPT only by the bound's width.
+  The basis also cannot certify precision π unless every stratum's rate is below `(1 − π)` times the generator's
+  acceptance rate. Where a reference exists, use the reference basis.
 - **Without a reference, equivalent mutants count against the verifier.** That is conservative and can keep the gate
   shut on code whose mutants are often harmless.
 - **Human labels are trusted.** They are bound to a ledger-derived sample, not checked.
@@ -189,6 +197,7 @@ Not run from the build session: the GitHub Actions workflow, Python 3.10, and an
     tests/            49 tests; scenario.py is a small world with a known truth
     tools/            mutants.py (safeguard removal), self_calibrate.sh and survivors.py (the gate on its own tests)
     examples/claims/  the run shown above
+    experiments/      the pre-registered HumanEval experiment: protocol, code, evidence, report
     evidence/self/    the gate's measurement of its own tests
     docs/             guarantee.md, defect-protocol.md, ledger.md
 
