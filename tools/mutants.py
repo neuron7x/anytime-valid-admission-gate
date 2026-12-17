@@ -14,6 +14,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MUTANTS = [  # (file, original text, replacement, test that must fail)
+    ("gate.py", "        replay(recs)  # this is what a training run loads", "        pass  # this is what a training run loads", "forged_decision"),
+    ("gate.py", "        replay(recs)  # a decision that does not follow", "        pass  # a decision that does not follow", "forged_decision"),
+    ("gate.py", "if not all(Decimal(value).is_finite() for value in parsed.values()):", "if False:", "downstream_tripwire"),
     ("gate.py", 'if kind == "canary" and r["confirmed"] is not False:', 'if kind == "canary":', "canary_basis_releases"),
     ("gate.py", "default=PPB)", "default=0)", "canary_basis_releases"),
     ("gate.py", "eps = max((eps_upper", "eps = min((eps_upper", "worst_stratum"),

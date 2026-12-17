@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 (2026-12-17)
+
+- Every command that builds on the ledger, and `released`, which feeds training, now replays every recorded
+  decision first: a forged release record that keeps the chain intact can no longer reach a training buffer.
+- Downstream limits must be finite (`NaN` was accepted and could never be exceeded).
+- `docs/failure-modes.md`: every path to a wrong release, closed or open, with its mechanism and test.
+
 ## 1.0.1 (2026-12-15)
 
 - Pre-registered experiment on HumanEval with three LLM generators (`experiments/humaneval/`): protocol, code,

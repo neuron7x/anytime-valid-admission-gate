@@ -143,7 +143,7 @@ release would get.
 
 Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13, util-linux 2.39, OpenSSL 3.0.
 
-- **Tests.** `python -m unittest discover -s tests`: 49 tests, about 95 seconds, most of it sandboxed end-to-end
+- **Tests.** `python -m unittest discover -s tests`: 50 tests, about 95 seconds, most of it sandboxed end-to-end
   runs. The statistics are checked against *exact* probabilities of ever violating a bound, not simulations. The
   sandbox is attacked from inside, as root: writes, remounts, host files, environment, network, stray processes,
   memory. The ledger is rewritten by a forger who re-chains it, and replay catches every changed decision.
@@ -151,8 +151,8 @@ Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13,
   nominal 0.025 within 20,000 observations: Clopper–Pearson 0.10 to 0.28 and a binomial quantile 0.17 to 0.30,
   against 0.016 to 0.022 and 0.005 to 0.009 for the two processes used here. The price is a rate bound 1.1 to 1.6
   times wider.
-- **Every safeguard has a test that notices its removal.** `python tools/mutants.py` deletes 44 safeguards one at a
-  time, after checking that each named test passes on the real source: 44 of 44 removals were noticed.
+- **Every safeguard has a test that notices its removal.** `python tools/mutants.py` deletes 47 safeguards one at a
+  time, after checking that each named test passes on the real source: 47 of 47 removals were noticed.
 - **The gate measured its own tests.** `tools/self_calibrate.sh` mutates the core and uses its unit tests as the
   verifier. Over five rounds the share of mutants the tests let through fell from 22 of 150 to 10 of 200; every
   survivor that was a real hole became a test. The last ten and their disposition are in
@@ -170,6 +170,10 @@ Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13,
 Not run from the build session: the GitHub Actions workflow, Python 3.10, and any kernel other than the one above.
 
 ## Limits
+
+Every path by which a gate like this could release wrong data, and what closes or bounds it, is in
+[`docs/failure-modes.md`](docs/failure-modes.md).
+
 
 - **The canary basis rests on an assumption, and it is fragile for strong generators.** Wrong outputs must be no
   easier to pass than the hardest stratum of mutants. On HumanEval it held for ChatGPT only by the bound's width.
@@ -194,14 +198,14 @@ Not run from the build session: the GitHub Actions workflow, Python 3.10, and an
     avag/mutate.py    five mutation operators, syntax-tree based for Python
     avag/gate.py      state, decision and replay as pure functions of the ledger; the operations
     avag/cli.py       command line
-    tests/            49 tests; scenario.py is a small world with a known truth
+    tests/            50 tests; scenario.py is a small world with a known truth
     tools/            mutants.py (safeguard removal), self_calibrate.sh and survivors.py (the gate on its own tests)
     examples/claims/  the run shown above
     experiments/      the pre-registered HumanEval experiment: protocol, code, evidence, report
     evidence/self/    the gate's measurement of its own tests
-    docs/             guarantee.md, defect-protocol.md, ledger.md
+    docs/             guarantee.md, defect-protocol.md, ledger.md, failure-modes.md
 
-About 970 lines of code and 800 of tests. Version 0.1 was a single module named `provenance-gates`; what changed and
+About 980 lines of code and 820 of tests. Version 0.1 was a single module named `provenance-gates`; what changed and
 why is in [`CHANGELOG.md`](CHANGELOG.md) and [`docs/defect-protocol.md`](docs/defect-protocol.md).
 
 ## References

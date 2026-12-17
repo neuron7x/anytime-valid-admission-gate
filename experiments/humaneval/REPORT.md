@@ -145,6 +145,7 @@ route when a reference exists.
 
 ## 7. Reproduction
 
+    export PYTHONPATH=$PWD                                      # from the repository root
     python3 experiments/humaneval/prepare.py <data> <work>      # data: the five input files listed below
     sh experiments/humaneval/run.sh <work>                      # the gate's side
     python3 experiments/humaneval/groundtruth.py <work> 2       # truth labels

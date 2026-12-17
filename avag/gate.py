@@ -174,6 +174,7 @@ class Gate:
 
     def _pair(self, suite: Suite, gen: str) -> tuple[list[dict], dict]:
         recs = self.led.records()
+        replay(recs)  # a decision that does not follow from the ledger is never built upon
         s = state(recs, suite.id, gen)
         if s["policy"] is None:
             raise ValueError("no policy for this suite and generator: register one first")
@@ -189,8 +190,8 @@ class Gate:
         if not 1 <= audit_n <= AUDIT_MAX:
             raise ValueError(f"--audit-n must be in 1..{AUDIT_MAX}")
         parsed = dict(item.split("=", 1) for item in limits)
-        for value in parsed.values():
-            Decimal(value)
+        if not all(Decimal(value).is_finite() for value in parsed.values()):
+            raise ValueError("every --limit must be a finite number")
         self.led.append("policy", {"suite": suite.id, "generator": gen, "basis": basis, "version": __version__,
                                    "spec": suite.spec,
                                    "min_precision": ppb(min_precision), "alpha": ppb(alpha),
@@ -300,7 +301,9 @@ class Gate:
 
     def released(self, suite: Suite, gen: str) -> int:
         """print the content addresses the training buffer may load, then the manifest that names this set"""
-        ids = released(state(self.led.records(), suite.id, gen))
+        recs = self.led.records()
+        replay(recs)  # this is what a training run loads: a forged release must not reach it
+        ids = released(state(recs, suite.id, gen))
         print("\n".join([*ids, f"# manifest {manifest(ids)}"]))
         return 0
 

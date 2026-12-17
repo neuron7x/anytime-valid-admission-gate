@@ -114,6 +114,8 @@ class Story(unittest.TestCase):
         report = lambda *kv: w.gate("report", *gen, "--manifest", kv[0], "--metric", kv[1], "--value", kv[2])[0]
         self.assertEqual(report("0" * 64, "tail_ppl", "11"), 1)  # not a snapshot this pair ever released
         self.assertEqual(report(snapshot, "vendi", "1"), 1)  # no pre-registered limit for this metric
+        self.assertEqual(w.gate("policy", "--generator", "h", "--basis", "canary", "--min-precision", "0.9",
+                                "--limit", "x=NaN")[0], 1)  # a limit nothing can exceed is refused
         self.assertEqual(report(snapshot, "tail_ppl", "12.5"), 0)
         self.assertEqual(len(w.ids("g")), 10)
         self.assertEqual(report(snapshot, "tail_ppl", "12.6"), 2)
@@ -173,6 +175,13 @@ class Integrity(unittest.TestCase):
             self.assertEqual(avag("--home", w.home, "verify", "--head", forged)[0], 1)
             (w.home / "ledger.jsonl").write_bytes(original)
         self.assertEqual(avag("--home", w.home, "verify", "--head", self.forge(w, lambda r: {}))[0], 0)  # the forger itself is sound
+
+    def test_a_forged_decision_never_reaches_the_training_buffer(self):
+        w = self.small("w")
+        self.assertEqual(len(w.ids("g")), 6)
+        self.forge(w, lambda r: {"wrong_bound": 1} if r["kind"] == "release" else {})  # chain intact, decision false
+        for op in (("released", "--generator", "g"), ("check", "--generator", "g", *w.samples(700, 1, 0))):
+            self.assertEqual(w.gate(*op)[0], 1)
 
     def test_deep_verification_rehashes_objects_and_regenerates_canaries(self):
         w = self.small("w")
