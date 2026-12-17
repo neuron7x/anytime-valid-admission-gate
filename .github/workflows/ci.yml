@@ -1,29 +1,88 @@
+# Every job is a required check on main (.github/rulesets/main.json). No path filters: a required check that
+# does not run blocks the merge, and a check that is skipped by a filter proves nothing.
 name: ci
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
 jobs:
-  test:
+  lint:
+    name: lint
     runs-on: ubuntu-24.04
-    strategy:
-      matrix:
-        python: ["3.10", "3.13"]
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      # The sandbox needs unprivileged user namespaces; Ubuntu 23.10+ restricts them through AppArmor.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13"}
+      - run: pip install ruff==0.16.9
+      # defect rules only (pyproject.toml): undefined names, unused imports, bug patterns, syntax errors
+      - run: ruff check .
+
+  test:
+    name: test (${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "${{ matrix.python }}"}
+      # the sandbox needs unprivileged user namespaces, which Ubuntu 23.10+ restricts through AppArmor
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: python -m unittest discover -s tests -v
+
   safeguards:
+    name: safeguards
     needs: test
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13"}
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      # Removes each safeguard in turn and requires the named test to notice.
+      # removes every listed safeguard in turn; each named test must notice
       - run: python tools/mutants.py
+
+  package:
+    name: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13"}
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # the wheel must install and import from site-packages, not from the source tree
+      - run: pip install . && cd /tmp && avag --version && python -c "import avag; assert 'site-packages' in avag.__file__"
+      # the documented story must reach its refutation and a verified ledger
+      - run: |
+          out=$(sh examples/claims/demo.sh 2>&1); echo "$out"
+          echo "$out" | grep -q "^FALSIFIED 40 wrong in 80 of 80 released"
+          echo "$out" | grep -q "^OK [0-9]* records; head [0-9a-f]\{64\}$"
+
+  evidence:
+    name: evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13"}
+      # the published experiment: pinned ledger head, every decision replayed, every reported count re-derived
+      - run: PYTHONPATH=. python tools/check_evidence.py

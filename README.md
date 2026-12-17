@@ -168,7 +168,17 @@ Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13,
   [`docs/defect-protocol.md`](docs/defect-protocol.md): an empirical-Bernstein bound (looser than the exact bound in
   21 of 21 cases), a distribution test on surface statistics, Byzantine consensus for the ledger.
 
-Not run from the build session: the GitHub Actions workflow, Python 3.10, and any kernel other than the one above.
+The suite was also run on Python 3.11 and 3.12. Not run from the build session: the GitHub Actions workflows, Python
+3.10 (checked statically only), and any kernel other than the one above.
+
+## Governance
+
+`main` accepts changes only through pull requests that pass nine required checks: lint, the test suite on Python
+3.10 to 3.13, the safeguard-removal harness, an installed-package run of the demo, a re-derivation of the published
+experiment from its evidence, and CodeQL. The rules are in `.github/rulesets/main.json`, and `tools/github_setup.sh`
+applies them together with secret scanning, push protection and private vulnerability reporting. Every action is
+pinned to a full commit SHA, and only checks reported by GitHub Actions count. What each check catches is in
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Limits
 
@@ -200,7 +210,9 @@ Every path by which a gate like this could release wrong data, and what closes o
     avag/gate.py      state, decision and replay as pure functions of the ledger; the operations
     avag/cli.py       command line
     tests/            50 tests; scenario.py is a small world with a known truth
-    tools/            mutants.py (safeguard removal), self_calibrate.sh and survivors.py (the gate on its own tests)
+    tools/            mutants.py (safeguard removal), self_calibrate.sh and survivors.py (the gate on its own tests),
+                      check_evidence.py (the experiment re-derived), github_setup.sh (merge policy on GitHub)
+    .github/          CI and CodeQL workflows, the main-branch ruleset, Dependabot, CODEOWNERS
     examples/claims/  the run shown above
     experiments/      the pre-registered HumanEval experiment: protocol, code, evidence, report
     evidence/self/    the gate's measurement of its own tests

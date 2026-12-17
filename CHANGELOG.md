@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Repository governance: nine required checks on `main` (`.github/rulesets/main.json`), squash or rebase only, no
+  force pushes or deletion, conversation resolution, CodeQL alerts of high severity or above block a merge, only
+  checks reported by GitHub Actions count. `tools/github_setup.sh` applies it with secret scanning, push protection
+  and private vulnerability reporting.
+- `tools/check_evidence.py`: pins the finished experiment's files by hash, replays its ledger against the published
+  head and re-derives every reported count.
+- Lint gate restricted to defect rules (`ruff`: F, B, E9); `mutate.py` uses `itertools.pairwise`.
+- `SECURITY.md`, `CONTRIBUTING.md`, pull request template, Dependabot for pinned actions.
+
 ## 1.0.2 (2026-12-17)
 
 - Every command that builds on the ledger, and `released`, which feeds training, now replays every recorded

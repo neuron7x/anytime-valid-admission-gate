@@ -13,6 +13,7 @@ operators at token level.
 from __future__ import annotations
 
 import ast
+import itertools
 import re
 
 from .canon import Rng
@@ -53,7 +54,7 @@ def _python_sites(data: bytes, op: str) -> list[Site]:
                        for x in (node.left, node.right)):  # string concatenation and formatting stay
                 between(node.left, node.right, _ARI, node.op)
         elif op == "logic" and isinstance(node, ast.BoolOp):
-            for left, right in zip(node.values, node.values[1:]):
+            for left, right in itertools.pairwise(node.values):
                 between(left, right, _LOG, node.op)
         elif op == "logic" and isinstance(node, ast.Constant) and isinstance(node.value, bool):
             sites.append((begin(node), end(node), b"False" if node.value else b"True"))

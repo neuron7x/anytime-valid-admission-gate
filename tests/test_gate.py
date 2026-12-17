@@ -162,7 +162,7 @@ class Integrity(unittest.TestCase):
         self.assertEqual(avag("--home", w.home, "verify", "--head", head(w), "--deep")[0], 0)
         original = (w.home / "ledger.jsonl").read_bytes()
         for field, value in (("released", False), ("wrong_bound", 1), ("precision_lower", 1), ("manifest", "0" * 64)):
-            forged = self.forge(w, lambda r: {field: value} if r["kind"] == "release" else {})
+            forged = self.forge(w, lambda r, f=field, v=value: {f: v} if r["kind"] == "release" else {})
             self.assertEqual(avag("--home", w.home, "verify", "--head", forged)[0], 1, field)
         (w.home / "ledger.jsonl").write_bytes(original)
         first, last = [r["seq"] for r in records(w) if r["kind"] == "audit"]
