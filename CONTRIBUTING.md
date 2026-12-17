@@ -12,6 +12,8 @@ pull request, squashed or rebased, up to date with `main`, with every check belo
 | `evidence` | the published experiment's ledger, decisions or reported numbers no longer agree |
 | `codeql` | static security analysis finds an issue; high or critical alerts also block the merge |
 
+`make check` runs every gate but CodeQL locally, with the same verdicts; `make fast` skips the safeguard harness.
+
 Four rules carry the project:
 
 1. **A new safeguard comes with its test and its line in `tools/mutants.py`.** A guard that nothing notices removing

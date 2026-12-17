@@ -5,6 +5,7 @@ Fails if the ledger is not the one that was published (pinned head), if any reco
 it, or if a count in results.json does not follow from the ledger and the truth labels.
 """
 import gzip
+import importlib.util
 import json
 import sys
 import tempfile
@@ -54,7 +55,13 @@ for op, c in claimed["strata"].items():
     assert (c["n"], c["k"]) == (len(cs), sum(r["accepted"] for r in cs)), op
 assert claimed["eps_u"] * 10**9 == release[next(iter(release))]["eps_upper"]
 assert claimed["agreement"] and all(bad == 0 for _, bad in claimed["agreement"].values())
-print(f"evidence OK: {len(FROZEN)} frozen files intact, {len(recs)} records, head pinned, {len(release)} release decisions replayed, "
+spec = importlib.util.spec_from_file_location("analyze", E.parent / "analyze.py")
+analyze = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(analyze)
+for d in (E, E.parent / "replication-2026-12-18"):
+    assert json.loads(json.dumps(analyze.analyze(d), default=float)) == json.load(open(d / "results.json")), \
+        f"{d.name}/results.json does not follow from its evidence"
+print(f"evidence OK: original and replication results.json regenerated from their evidence; {len(FROZEN)} frozen files intact, {len(recs)} records, head pinned, {len(release)} release decisions replayed, "
       f"{len(claimed['rows'])} generators and {len(claimed['strata'])} strata re-derived; "
       f"{len(wrong_ids)} programs labelled wrong")
 sys.exit(0)

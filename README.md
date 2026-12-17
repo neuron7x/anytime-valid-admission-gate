@@ -16,6 +16,15 @@ says how often that is. `avag` is the gate between the two. It runs the verifier
 verifier's false-accept rate on canaries it manufactures, and releases samples only under a bound that stays valid no
 matter how often or when it is checked. Every decision is a function of an append-only ledger that anyone can replay.
 
+## Start
+
+    make            # list everything
+    make demo       # the whole story in a minute: admit, drift, audit, refute, close
+    make fast       # every local CI gate except the safeguard harness, with a verdict table
+    make check      # all of them (about 12 minutes)
+    make evidence   # the published experiment, regenerated from its evidence in seconds
+    make experiment # the experiment from scratch (about 50 minutes)
+
 ## The four rules
 
 1. **Measure, do not accept reports.** The gate executes the verifier, on its own stored copy of the sample, inside a
@@ -95,8 +104,8 @@ $ avag verify --head $(avag head) --deep
 OK 529 records; head d40899718502013d3b6ae5c3b5e3166dd349a5bc2261513e801cb5558e451dea
 ```
 
-The suite identity includes the kernel and CPU, so on another machine the canaries, the number set aside and
-the head differ; the decisions do not. The verifier accepted all 80 samples. The canary bound admitted them, because no one-edit mutant of a correct
+The canaries are seeded by the ledger's history, which includes the suite identity (kernel and CPU) and the clock,
+so another run shows other canaries, another number set aside and another head; the decisions do not change. The verifier accepted all 80 samples. The canary bound admitted them, because no one-edit mutant of a correct
 sample reaches the hole. The audit found 40 wrong where the bound allowed 26, and the generator was closed. Had the
 calibration been run after the drift, the gate would have refused on its own: mutants of a wrong sample stay wrong,
 the reference says so, the verifier accepts them, and the measured rate closes the gate
@@ -163,7 +172,10 @@ Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13,
   the gate released nothing: the bound was 4 to 11 times too loose. The tests' false-accept rate rose with model
   strength, from 2.8% to 15.7%, and ChatGPT's wrong programs passed more often than any class of mutants. The
   reference basis, replayed on the same batches, released at precision 0.90. Full report:
-  [`experiments/humaneval/REPORT.md`](experiments/humaneval/REPORT.md).
+  [`experiments/humaneval/REPORT.md`](experiments/humaneval/REPORT.md). An independent re-run from scratch
+  (`make experiment`) reproduced every count and every pre-registered outcome; ChatGPT's excess over the worst
+  mutant class strengthened to p = 0.0008
+  ([`replication-2026-12-18`](experiments/humaneval/replication-2026-12-18/README.md)).
 - **Proposals that were tested and rejected**, with the measurements, are in
   [`docs/defect-protocol.md`](docs/defect-protocol.md): an empirical-Bernstein bound (looser than the exact bound in
   21 of 21 cases), a distribution test on surface statistics, Byzantine consensus for the ledger.
@@ -176,7 +188,9 @@ The suite was also run on Python 3.11 and 3.12. Not run from the build session: 
 `main` accepts changes only through pull requests that pass nine required checks: lint, the test suite on Python
 3.10 to 3.13, the safeguard-removal harness, an installed-package run of the demo, a re-derivation of the published
 experiment from its evidence, and CodeQL. The rules are in `.github/rulesets/main.json`, and `tools/github_setup.sh`
-applies them together with secret scanning, push protection and private vulnerability reporting. Every action is
+applies them together with secret scanning, push protection and private vulnerability reporting. A tag `vX.Y.Z`
+on `main` that equals the package version builds the wheel and source archive, attests their build provenance and
+publishes a release. Both experiments run on demand from the Actions tab. Every action is
 pinned to a full commit SHA, and only checks reported by GitHub Actions count. What each check catches is in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
@@ -210,9 +224,11 @@ Every path by which a gate like this could release wrong data, and what closes o
     avag/gate.py      state, decision and replay as pure functions of the ledger; the operations
     avag/cli.py       command line
     tests/            50 tests; scenario.py is a small world with a known truth
-    tools/            mutants.py (safeguard removal), self_calibrate.sh and survivors.py (the gate on its own tests),
-                      check_evidence.py (the experiment re-derived), github_setup.sh (merge policy on GitHub)
-    .github/          CI and CodeQL workflows, the main-branch ruleset, Dependabot, CODEOWNERS
+    tools/            ci_local.sh (local CI with a verdict table), mutants.py (safeguard removal),
+                      self_calibrate.sh and survivors.py (the gate on its own tests),
+                      check_evidence.py (the experiment regenerated), github_setup.sh (merge policy on GitHub)
+    .github/          workflows (ci, codeql, release with provenance, experiment on demand), ruleset, Dependabot
+    Makefile          the entry point
     examples/claims/  the run shown above
     experiments/      the pre-registered HumanEval experiment: protocol, code, evidence, report
     evidence/self/    the gate's measurement of its own tests

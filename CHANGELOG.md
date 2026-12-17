@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-17)
+
+- `make`: one entry point for tests, lint, safeguards, demo, evidence, the full experiment, self-calibration, build
+  and GitHub setup. `tools/ci_local.sh` runs the CI gates locally with a verdict table.
+- The HumanEval experiment reproduces with one command (`make experiment`, or the `experiment` workflow): verified
+  download, exclusions, gate, truth labels, official evaluator, evidence export, analysis, figure. The analysis that
+  produced `results.json` is now `analyze.py`, and the evidence gate regenerates `results.json` exactly. The official
+  EvalPlus labels are part of the evidence.
+- Replication of the HumanEval experiment from scratch through `make experiment`: identical counts, every
+  pre-registered outcome reproduced (`experiments/humaneval/replication-2026-12-18/`).
+- `release` workflow: a version tag builds, attests build provenance and publishes; the tag must equal the version.
 
 - Repository governance: nine required checks on `main` (`.github/rulesets/main.json`), squash or rebase only, no
   force pushes or deletion, conversation resolution, CodeQL alerts of high severity or above block a merge, only

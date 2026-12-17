@@ -84,5 +84,6 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.13"}
-      # the published experiment: pinned ledger head, every decision replayed, every reported count re-derived
+      - run: pip install numpy==2.5.3 scipy==1.18.1
+      # the published experiment: frozen files, pinned ledger head, every decision replayed, results.json regenerated
       - run: PYTHONPATH=. python tools/check_evidence.py
