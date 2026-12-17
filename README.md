@@ -64,7 +64,7 @@ with a large number sits in a hole of the verifier.
 
 ```console
 $ avag policy --basis canary --min-precision 0.5 --audit-n 400
-policy registered for suite 6376412ecd91 generator demo
+policy registered for suite 24063b37900e generator demo
 
 $ avag check <40 correct samples>
      40 ACCEPT
@@ -73,7 +73,7 @@ $ avag release        # no canaries yet
 REFUSED precision >= 0.000000, at most 40 wrong among the released
 
 $ avag calibrate --n 300 --oracle-cmd ...
-300 canaries, 0 accepted by the verifier; 170 mutants the reference calls correct were set aside
+300 canaries, 0 accepted by the verifier; 142 mutants the reference calls correct were set aside
 
 $ avag release
 RELEASED precision >= 0.600000, at most 16 wrong among the released
@@ -92,10 +92,11 @@ $ avag released
 # manifest 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
 
 $ avag verify --head $(avag head) --deep
-OK 557 records; head ec5d0a0367d2423011a071a3782332eb770b55ed26e5989c4ea3a3486a24d916
+OK 529 records; head d40899718502013d3b6ae5c3b5e3166dd349a5bc2261513e801cb5558e451dea
 ```
 
-The verifier accepted all 80 samples. The canary bound admitted them, because no one-edit mutant of a correct
+The suite identity includes the kernel and CPU, so on another machine the canaries, the number set aside and
+the head differ; the decisions do not. The verifier accepted all 80 samples. The canary bound admitted them, because no one-edit mutant of a correct
 sample reaches the hole. The audit found 40 wrong where the bound allowed 26, and the generator was closed. Had the
 calibration been run after the drift, the gate would have refused on its own: mutants of a wrong sample stay wrong,
 the reference says so, the verifier accepts them, and the measured rate closes the gate
