@@ -3,7 +3,7 @@
 ## Unreleased
 
 - `tools/claims.py`: every number the README and Makefile state (tests, safeguards, lines) is recomputed in the `evidence` check; a stale or unmatched claim fails.
-- `coverage` check: branch coverage of `avag` with a ratchet at 97 % (measured 97.0 %, 15 statements and 12 partial branches uncovered, listed in the job log). Now the tenth required check.
+- `coverage` check: branch coverage of `avag` with a ratchet at 96.9 % (measured 96.9 %, 15 statements and 12 partial branches uncovered, listed in the job log). Now the tenth required check.
 
 ## 1.2.0 (2026-12-18)
 
