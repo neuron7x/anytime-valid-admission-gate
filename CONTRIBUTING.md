@@ -10,6 +10,7 @@ pull request, squashed or rebased, up to date with `main`, with every check belo
 | `safeguards` | a safeguard listed in `tools/mutants.py` can be removed without its test noticing |
 | `package` | the installed package cannot run the documented story to its refutation |
 | `evidence` | a published experiment's frozen files, ledger, decisions or reported numbers no longer agree, or the best-of-k closed form disagrees with enumeration |
+| `coverage` | branch coverage of `avag` falls below the pinned floor in `pyproject.toml` |
 | `codeql` | static security analysis finds an issue; high or critical alerts also block the merge |
 
 `make check` runs every gate but CodeQL locally, with the same verdicts; `make fast` skips the safeguard harness.

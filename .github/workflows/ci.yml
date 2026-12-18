@@ -87,5 +87,24 @@ jobs:
       - run: pip install numpy==2.5.3 scipy==1.18.1
       # the published experiment: frozen files, pinned ledger head, every decision replayed, results.json regenerated
       - run: PYTHONPATH=. python tools/check_evidence.py
+      # every number the documentation states is recomputed; a stale or unmatched claim fails
+      - run: PYTHONPATH=. python tools/claims.py
       # the best-of-k closed form against exhaustive enumeration of draw orders
       - run: python -m unittest discover -s experiments/selection_pressure -p 'test_*.py'
+
+  coverage:
+    name: coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13"}
+      - run: pip install coverage==7.13.5
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # branch coverage of the package, sandboxed subprocesses included (see pyproject.toml)
+      - run: |
+          coverage run -m unittest discover -s tests
+          coverage combine
+          coverage report --show-missing
