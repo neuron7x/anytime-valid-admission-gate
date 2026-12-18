@@ -50,3 +50,9 @@ select = ["F", "B", "E9"]  # defects only: undefined names, unused imports, bug 
 # frozen: these bytes are what the pre-registered experiment ran, and they are hashed into its suite identity
 "experiments/humaneval/*.py" = ["B905", "B007", "F401"]
 "experiments/selection_pressure/label.py" = ["B007"]
+
+[tool.coverage.run]
+branch = true
+source = ["avag"]
+parallel = true
+patch = ["subprocess"]
