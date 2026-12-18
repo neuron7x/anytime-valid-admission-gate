@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz binary
+*.png binary
+experiments/**/evidence/** -diff linguist-generated=true
+experiments/**/replication-*/** linguist-generated=true
+evidence/** linguist-generated=true

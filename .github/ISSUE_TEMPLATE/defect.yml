@@ -1,0 +1,33 @@
+name: Defect report
+description: The gate, a bound, the ledger or a tool behaves otherwise than documented.
+labels: [defect]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The documented claim that fails
+      description: Quote the sentence or cite `file:line` in docs/ or the README.
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Commands and inputs. A failing test is best.
+      render: shell
+    validations: {required: true}
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed and expected
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: "`avag --version`, Python, kernel (`uname -r`), `unshare -Ur true` works?"
+    validations: {required: true}
+  - type: textarea
+    id: refute
+    attributes:
+      label: What would show you are wrong
+      description: The observation that would make you close this issue.

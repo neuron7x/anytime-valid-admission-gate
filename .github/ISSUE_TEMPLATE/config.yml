@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/neuron7x/anytime-valid-admission-gate/discussions
+    about: Use Discussions. Issues are for reproducible defects and replications.
+  - name: Security vulnerability
+    url: https://github.com/neuron7x/anytime-valid-admission-gate/security/advisories/new
+    about: A way to release a wrong sample, forge a ledger, or escape the sandbox. Report privately.

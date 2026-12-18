@@ -1,10 +1,27 @@
 <div align="center">
 
-# Anytime-Valid Admission Gate
+<img src="assets/banner.svg" alt="Anytime-Valid Admission Gate: no sample enters a training buffer on an assertion" width="860">
+
+<br>
+
+[![ci](https://github.com/neuron7x/anytime-valid-admission-gate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/neuron7x/anytime-valid-admission-gate/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/neuron7x/anytime-valid-admission-gate/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/neuron7x/anytime-valid-admission-gate/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/neuron7x/anytime-valid-admission-gate/badge)](https://scorecard.dev/viewer/?uri=github.com/neuron7x/anytime-valid-admission-gate)
+[![Release](https://img.shields.io/github/v/release/neuron7x/anytime-valid-admission-gate?display_name=tag&sort=semver)](https://github.com/neuron7x/anytime-valid-admission-gate/releases)
+[![Python](https://img.shields.io/badge/python-3.10%20%E2%80%93%203.13-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](pyproject.toml)
+[![License: MIT](https://img.shields.io/github/license/neuron7x/anytime-valid-admission-gate)](LICENSE)
+
+[![Pre-registered](https://img.shields.io/badge/experiments-pre--registered-6f42c1)](experiments/humaneval/PROTOCOL.md)
+[![Safeguards](https://img.shields.io/badge/safeguard%20removals%20noticed-47%2F47-2ea44f)](tools/mutants.py)
+[![Replicated](https://img.shields.io/badge/HumanEval%20experiment-replicated-2ea44f)](experiments/humaneval/replication-2026-12-18/README.md)
+[![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
 
 **No sample enters a training buffer on an assertion.**
 
 `avag` · one small package · Python standard library · Linux
+
+[Guarantee](docs/guarantee.md) · [Failure modes](docs/failure-modes.md) · [Ledger](docs/ledger.md) · [Research programme](research/VERIFIABILITY.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -240,6 +257,7 @@ Every path by which a gate like this could release wrong data, and what closes o
     avag/mutate.py    five mutation operators, syntax-tree based for Python
     avag/gate.py      state, decision and replay as pure functions of the ledger; the operations
     avag/cli.py       command line
+    assets/           banner and social preview
     tests/            50 tests; scenario.py is a small world with a known truth
     tools/            ci_local.sh (local CI with a verdict table), mutants.py (safeguard removal),
                       self_calibrate.sh and survivors.py (the gate on its own tests),
@@ -261,5 +279,10 @@ Full list with DOIs in [`docs/guarantee.md`](docs/guarantee.md). The statistical
 (1939), Robbins (1970), Howard, Ramdas, McAuliffe and Sekhon (2021) and Ramdas, Grünwald, Vovk and Shafer (2023) on
 time-uniform inference; the canaries follow mutation testing (DeMillo, Lipton and Sayward 1978); canonical form is
 RFC 8785; seals are Ed25519 (RFC 8032) through OpenSSL.
+
+## Contributing and citation
+
+[`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SUPPORT.md`](SUPPORT.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · cite with [`CITATION.cff`](CITATION.cff) (GitHub's “Cite this repository”).
+A critique that comes with a measurement is the most useful contribution; the protocol is in [`docs/defect-protocol.md`](docs/defect-protocol.md).
 
 MIT License.

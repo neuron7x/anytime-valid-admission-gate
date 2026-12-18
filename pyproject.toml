@@ -10,13 +10,26 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Yaroslav Vasylenko" }]
-keywords = ["training data", "verification", "provenance", "confidence sequences", "mutation testing", "sandbox"]
+keywords = ["anytime-valid inference", "confidence sequences", "data admission", "reward hacking", "verifier", "LLM", "training data", "verification", "provenance", "confidence sequences", "mutation testing", "sandbox"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Software Development :: Quality Assurance",
 ]
+
+[project.urls]
+Homepage = "https://github.com/neuron7x/anytime-valid-admission-gate"
+Documentation = "https://github.com/neuron7x/anytime-valid-admission-gate/blob/main/docs/guarantee.md"
+Changelog = "https://github.com/neuron7x/anytime-valid-admission-gate/blob/main/CHANGELOG.md"
+Issues = "https://github.com/neuron7x/anytime-valid-admission-gate/issues"
+Security = "https://github.com/neuron7x/anytime-valid-admission-gate/security/policy"
 
 [project.scripts]
 avag = "avag.cli:main"

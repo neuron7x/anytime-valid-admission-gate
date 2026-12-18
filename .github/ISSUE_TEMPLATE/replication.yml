@@ -1,0 +1,29 @@
+name: Replication report
+description: A published experiment (or the demo) did not reproduce on your machine, or did.
+labels: [replication]
+body:
+  - type: dropdown
+    id: which
+    attributes:
+      label: Experiment
+      options: [humaneval, selection_pressure, demo, self-calibration]
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes:
+      label: Outcome
+      options: [reproduced exactly, reproduced with different counts, did not reproduce, could not run]
+    validations: {required: true}
+  - type: textarea
+    id: detail
+    attributes:
+      label: Commands, hashes, differing numbers
+      description: Output of `make evidence` or `make experiment`, and which pre-registered hypotheses changed status.
+      render: shell
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Kernel, Python, util-linux, OpenSSL versions.
+    validations: {required: true}

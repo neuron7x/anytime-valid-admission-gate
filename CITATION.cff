@@ -9,3 +9,10 @@ authors:
 version: 1.2.0
 date-released: 2026-12-18
 license: MIT
+repository-code: "https://github.com/neuron7x/anytime-valid-admission-gate"
+url: "https://github.com/neuron7x/anytime-valid-admission-gate"
+keywords:
+  - anytime-valid inference
+  - training data verification
+  - mutation testing
+  - tamper-evident ledger

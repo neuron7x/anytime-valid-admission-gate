@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Anytime-Valid Admission Gate: no sample enters a training buffer on an assertion">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/><stop offset="1" stop-color="#111a24"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8eef5"/><stop offset="1" stop-color="#7fd1b9"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1b2733" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)" opacity=".55"/>
+
+  <!-- hash chain: blocks linked by prev-hash, the gate is the bar they pass through -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="#5d7387">
+    <g stroke="#2a3b4b" stroke-width="2" fill="none">
+      <path d="M150 470H250M390 470H490M630 470H730M870 470H970"/>
+    </g>
+    <g fill="#0f161e" stroke="#2a3b4b" stroke-width="2">
+      <rect x="60" y="430" width="90" height="80" rx="8"/>
+      <rect x="250" y="430" width="140" height="80" rx="8"/>
+      <rect x="490" y="430" width="140" height="80" rx="8"/>
+      <rect x="730" y="430" width="140" height="80" rx="8"/>
+      <rect x="970" y="430" width="140" height="80" rx="8" stroke="#7fd1b9"/>
+    </g>
+    <text x="72" y="462">h₀</text><text x="72" y="486">genesis</text>
+    <text x="264" y="462">verdict</text><text x="264" y="486">← h₀</text>
+    <text x="504" y="462">canary</text><text x="504" y="486">← h₁</text>
+    <text x="744" y="462">audit</text><text x="744" y="486">← h₂</text>
+    <text x="984" y="462" fill="#7fd1b9">release</text><text x="984" y="486" fill="#7fd1b9">← h₃ ✓</text>
+    <text x="1140" y="476" fill="#5d7387">…</text>
+  </g>
+
+  <text x="64" y="180" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="132" font-weight="700" fill="url(#ink)" letter-spacing="-4">avag</text>
+  <text x="68" y="266" font-family="Inter,Helvetica,Arial,sans-serif" font-size="40" font-weight="600" fill="#e8eef5">Anytime-Valid Admission Gate</text>
+  <text x="68" y="312" font-family="Inter,Helvetica,Arial,sans-serif" font-size="28" fill="#9fb2c4">No sample enters a training buffer on an assertion.</text>
+  <text x="68" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="20" fill="#5d7387">P( ∃t : false-accept bound violated ) ≤ α   ·   sandboxed · pre-registered · replayable</text>
+  <text x="1216" y="600" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="18" fill="#5d7387">github.com/neuron7x/anytime-valid-admission-gate</text>
+</svg>
