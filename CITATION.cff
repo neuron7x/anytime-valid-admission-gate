@@ -6,6 +6,6 @@ type: software
 authors:
   - family-names: Vasylenko
     given-names: Yaroslav
-version: 1.1.0
-date-released: 2026-12-17
+version: 1.2.0
+date-released: 2026-12-18
 license: MIT

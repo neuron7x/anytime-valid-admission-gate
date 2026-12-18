@@ -22,8 +22,9 @@ matter how often or when it is checked. Every decision is a function of an appen
     make demo       # the whole story in a minute: admit, drift, audit, refute, close
     make fast       # every local CI gate except the safeguard harness, with a verdict table
     make check      # all of them (about 12 minutes)
-    make evidence   # the published experiment, regenerated from its evidence in seconds
-    make experiment # the experiment from scratch (about 50 minutes)
+    make evidence   # both published experiments, regenerated from their evidence in seconds
+    make experiment # the HumanEval experiment from scratch (about 30 minutes)
+    make selection  # the selection-pressure experiment from scratch (about an hour)
 
 ## The four rules
 
@@ -183,6 +184,22 @@ Everything below was produced on 2026-12-05 on Linux 6.18 (x86-64), Python 3.13,
 The suite was also run on Python 3.11 and 3.12. Not run from the build session: the GitHub Actions workflows, Python
 3.10 (checked statically only), and any kernel other than the one above.
 
+## Research programme
+
+The gate is the engineering half of a question: can a verifier establish that a system meets its specification,
+without relying on the system's own report, when the system is more capable than the verifier?
+[`research/VERIFIABILITY.md`](research/VERIFIABILITY.md) gives the definitions, a proof that behavioural tests
+cannot tell an aligned system from one that defects only outside what the verifier can check, and a soundness map
+of ten verification channels. Its hypothesis, H\*, is that beyond a critical capability gap no channel certifies
+correctness without a source of truth whose cost does not grow with the gap; calibrated statistics and anchored
+provenance make the unverified remainder measurable and bounded, not zero. Two pre-registered experiments measure
+the premise for one behavioural channel, the original HumanEval tests:
+
+| Axis | Experiment | Result |
+| --- | --- | --- |
+| capability | [`experiments/humaneval`](experiments/humaneval/REPORT.md), replicated | the tests pass 2.8%, 5.6% and 15.7% of the wrong programs of CodeGen-2B, StarCoder and ChatGPT |
+| optimisation | [`experiments/selection_pressure`](experiments/selection_pressure/REPORT.md) | best-of-32 against the tests raises the share of tasks answered wrongly from 3–6% to 11–14% for every generator |
+
 ## Governance
 
 `main` accepts changes only through pull requests that pass nine required checks: lint, the test suite on Python
@@ -230,7 +247,8 @@ Every path by which a gate like this could release wrong data, and what closes o
     .github/          workflows (ci, codeql, release with provenance, experiment on demand), ruleset, Dependabot
     Makefile          the entry point
     examples/claims/  the run shown above
-    experiments/      the pre-registered HumanEval experiment: protocol, code, evidence, report
+    research/         the research programme: definitions, soundness map, hypothesis, evidence
+    experiments/      two pre-registered experiments (humaneval, selection_pressure): protocol, code, evidence, report
     evidence/self/    the gate's measurement of its own tests
     docs/             guarantee.md, defect-protocol.md, ledger.md, failure-modes.md
 

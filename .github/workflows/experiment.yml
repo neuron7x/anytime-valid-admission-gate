@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       which:
-        description: "humaneval: reproduce the pre-registered experiment from scratch (about an hour); selfcal: the gate measures its own tests"
+        description: "humaneval or selection: reproduce a pre-registered experiment from scratch (about an hour each); selfcal: the gate measures its own tests"
         type: choice
-        options: [humaneval, selfcal]
+        options: [humaneval, selection, selfcal]
         default: humaneval
 permissions:
   contents: read
@@ -27,6 +27,12 @@ jobs:
           sudo apt-get install -y python3-numpy
           pip install numpy==2.5.3 scipy==1.18.1 matplotlib==3.11.2 evalplus==0.3.1
           sh experiments/humaneval/reproduce.sh out
+          rm -rf out/work out/data
+      - if: inputs.which == 'selection'
+        run: |
+          sudo apt-get install -y python3-numpy
+          pip install numpy==2.5.3 matplotlib==3.11.2 evalplus==0.3.1
+          sh experiments/selection_pressure/reproduce.sh out
           rm -rf out/work out/data
       - if: inputs.which == 'selfcal'
         run: SOURCE_DATE_EPOCH=1796500000 sh tools/self_calibrate.sh out

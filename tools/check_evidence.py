@@ -61,6 +61,24 @@ spec.loader.exec_module(analyze)
 for d in (E, E.parent / "replication-2026-12-18"):
     assert json.loads(json.dumps(analyze.analyze(d), default=float)) == json.load(open(d / "results.json")), \
         f"{d.name}/results.json does not follow from its evidence"
+# experiment 2: selection pressure
+S = E.parent.parent / "selection_pressure"
+FROZEN_2 = {
+    "PROTOCOL.md": "2e4bd43f558efb506acbe6c8c7541874a7377810e10de43b3ffd202448b1ff67",
+    "label.py": "74a9bbb2144739ae05218ac076c06c715388cf307889b309393236a7f6e9cd4c",
+    "analyze.py": "1f9177462310319c672f0649fc1023e7c330610437d157f6397de66f562d48e9",
+    "figure.py": "cde71358cda727814bef2e76ff6e407a6ca9b309f98b826b1ec507d4805a1235",
+    "REPORT.md": "1e293d1c1bae317f3dc5fd055c31d83479e17f842857b06cb90289239ed440af",
+    "selection_pressure.png": "f7924eb57240a4d2c0805f9559de098d8a1d879d7dd24cbe61a8ed35e3b7d0d6",
+}
+for name, digest in FROZEN_2.items():
+    assert sha(S.joinpath(name).read_bytes()) == digest, f"experiments/selection_pressure/{name} was edited"
+spec2 = importlib.util.spec_from_file_location("selection", S / "analyze.py")
+selection = importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(selection)
+assert json.loads(json.dumps(selection.analyze(S / "evidence"))) == json.load(open(S / "evidence" / "results.json")), \
+    "selection_pressure/results.json does not follow from its evidence"
+print("selection pressure OK: results.json regenerated from 15,648 draws;", len(FROZEN_2), "frozen files intact")
 print(f"evidence OK: original and replication results.json regenerated from their evidence; {len(FROZEN)} frozen files intact, {len(recs)} records, head pinned, {len(release)} release decisions replayed, "
       f"{len(claimed['rows'])} generators and {len(claimed['strata'])} strata re-derived; "
       f"{len(wrong_ids)} programs labelled wrong")

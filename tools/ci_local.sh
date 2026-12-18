@@ -17,7 +17,8 @@ if command -v ruff > /dev/null; then job lint ruff check .; else rows="$rows  li
 job test python3 -m unittest discover -s tests
 [ "${1:-}" = --fast ] || job safeguards python3 tools/mutants.py
 job package demo
-job evidence python3 tools/check_evidence.py
+evidence() { python3 tools/check_evidence.py && python3 -m unittest discover -s experiments/selection_pressure -p 'test_*.py'; }
+job evidence evidence
 printf '\n\033[1m  avag local CI\033[0m\n%b\n' "$rows"
 [ $fails -eq 0 ] && printf '  \033[32mall gates green\033[0m\n' || printf '  \033[31m%s gate(s) not green\033[0m; logs in %s\n' $fails "$log"
 exit $fails

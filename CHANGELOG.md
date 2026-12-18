@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 (2026-12-18)
+
+- `research/VERIFIABILITY.md`: the research programme on verification under capability asymmetry. Definitions, an
+  indistinguishability proposition for behavioural channels, a soundness map of ten channels, the corrected
+  hypothesis H*, and the mapping of its acceptance criteria to this repository. Sources checked against arXiv,
+  Crossref and, for those the argument rests on, the papers' own text.
+- `experiments/selection_pressure/`: pre-registered experiment on optimisation pressure. 15,648 draws, exact
+  best-of-k, official EvalPlus labels. H5 held for all three generators; H4 held for two of three. The closed form is
+  tested against exhaustive enumeration; results regenerate from the evidence in the `evidence` gate.
+- `make selection`, and `selection` in the on-demand experiment workflow.
+
 ## 1.1.0 (2026-12-17)
 
 - `make`: one entry point for tests, lint, safeguards, demo, evidence, the full experiment, self-calibration, build

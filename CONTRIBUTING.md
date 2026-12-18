@@ -9,7 +9,7 @@ pull request, squashed or rebased, up to date with `main`, with every check belo
 | `test (3.10)` to `test (3.13)` | a unit, statistical, sandbox or end-to-end test fails on any supported Python |
 | `safeguards` | a safeguard listed in `tools/mutants.py` can be removed without its test noticing |
 | `package` | the installed package cannot run the documented story to its refutation |
-| `evidence` | the published experiment's ledger, decisions or reported numbers no longer agree |
+| `evidence` | a published experiment's frozen files, ledger, decisions or reported numbers no longer agree, or the best-of-k closed form disagrees with enumeration |
 | `codeql` | static security analysis finds an issue; high or critical alerts also block the merge |
 
 `make check` runs every gate but CodeQL locally, with the same verdicts; `make fast` skips the safeguard harness.

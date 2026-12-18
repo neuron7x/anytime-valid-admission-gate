@@ -87,3 +87,5 @@ jobs:
       - run: pip install numpy==2.5.3 scipy==1.18.1
       # the published experiment: frozen files, pinned ledger head, every decision replayed, results.json regenerated
       - run: PYTHONPATH=. python tools/check_evidence.py
+      # the best-of-k closed form against exhaustive enumeration of draw orders
+      - run: python -m unittest discover -s experiments/selection_pressure -p 'test_*.py'
