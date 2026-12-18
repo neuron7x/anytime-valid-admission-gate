@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `tools/claims.py`: every number the README and Makefile state (tests, safeguards, lines) is recomputed in the `evidence` check; a stale or unmatched claim fails.
+- `coverage` check: branch coverage of `avag` with a ratchet at 97 % (measured 97.0 %, 15 statements and 12 partial branches uncovered, listed in the job log). Now the tenth required check.
+
 ## 1.2.0 (2026-12-18)
 
 - `research/VERIFIABILITY.md`: the research programme on verification under capability asymmetry. Definitions, an
@@ -23,7 +28,7 @@
   pre-registered outcome reproduced (`experiments/humaneval/replication-2026-12-18/`).
 - `release` workflow: a version tag builds, attests build provenance and publishes; the tag must equal the version.
 
-- Repository governance: ten required checks on `main` (`.github/rulesets/main.json`), squash or rebase only, no
+- Repository governance: nine required checks on `main` (`.github/rulesets/main.json`), squash or rebase only, no
   force pushes or deletion, conversation resolution, CodeQL alerts of high severity or above block a merge, only
   checks reported by GitHub Actions count. `tools/github_setup.sh` applies it with secret scanning, push protection
   and private vulnerability reporting.
