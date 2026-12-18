@@ -219,7 +219,7 @@ the premise for one behavioural channel, the original HumanEval tests:
 
 ## Governance
 
-`main` accepts changes only through pull requests that pass nine required checks: lint, the test suite on Python
+`main` accepts changes only through pull requests that pass ten required checks: lint, the test suite on Python
 3.10 to 3.13, the safeguard-removal harness, an installed-package run of the demo, a re-derivation of the published
 experiment from its evidence, and CodeQL. The rules are in `.github/rulesets/main.json`, and `tools/github_setup.sh`
 applies them together with secret scanning, push protection and private vulnerability reporting. A tag `vX.Y.Z`

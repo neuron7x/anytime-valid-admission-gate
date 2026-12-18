@@ -23,7 +23,7 @@
   pre-registered outcome reproduced (`experiments/humaneval/replication-2026-12-18/`).
 - `release` workflow: a version tag builds, attests build provenance and publishes; the tag must equal the version.
 
-- Repository governance: nine required checks on `main` (`.github/rulesets/main.json`), squash or rebase only, no
+- Repository governance: ten required checks on `main` (`.github/rulesets/main.json`), squash or rebase only, no
   force pushes or deletion, conversation resolution, CodeQL alerts of high severity or above block a merge, only
   checks reported by GitHub Actions count. `tools/github_setup.sh` applies it with secret scanning, push protection
   and private vulnerability reporting.

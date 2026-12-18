@@ -56,3 +56,7 @@ branch = true
 source = ["avag"]
 parallel = true
 patch = ["subprocess"]
+
+[tool.coverage.report]
+fail_under = 97   # ratchet: measured 97.0 on 2026-12-18 (branch); raise it, never lower it
+precision = 1
